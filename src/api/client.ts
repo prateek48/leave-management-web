@@ -3,7 +3,8 @@ import { setContext } from "@apollo/client/link/context";
 import { onError } from "@apollo/client/link/error";
 import { useAuthStore } from "../store/auth";
 
-const httpLink = new HttpLink({ uri: "/graphql" });
+// In AWS the API lives on its own address (set at build time); locally the Vite proxy serves /graphql.
+const httpLink = new HttpLink({ uri: import.meta.env.VITE_API_URL ?? "/graphql" });
 
 const authLink = setContext((_, { headers }) => {
   const token = useAuthStore.getState().token;
